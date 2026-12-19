@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY 3D WORKSHOP</title>
+<style>
+:root{--bg:#16171a;--card:#222429;--head:#111215;--accent:#ffffff;--orange:#ff7b00;--text:#ffffff;--muted:#9ea2ad;--green:#00e676;--red:#ff3b5c;--border:#34373f}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif}
+body{background:radial-gradient(circle at top center,#252830 0%,var(--bg) 65%);background-attachment:fixed;color:var(--text)}
+header{background:var(--head);padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1.5px solid rgba(255,123,0,.45);position:sticky;top:0;z-index:100;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-circle{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--orange);box-shadow:0 0 12px rgba(255,123,0,.35);overflow:hidden;background:#0a0b0d;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-circle img{width:100%;height:100%;object-fit:cover;object-position:center 50%;transform:scale(1.26)}
+.logo-text{font-size:1.15rem;font-weight:700;letter-spacing:1.2px;color:#d6d8de}
+.logo-text span{color:#ffffff;text-shadow:0 0 12px rgba(255,255,255,.75)}
+.search-box{flex-grow:1;max-width:360px}
+.search-box input{width:100%;padding:.55rem 1.1rem;border-radius:50px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.9rem;outline:none;transition:.2s}
+.search-box input:focus{border-color:var(--orange);box-shadow:0 0 10px rgba(255,123,0,.25)}
+.cart-btn{background:transparent;color:var(--accent);border:1.5px solid var(--orange);padding:.5rem 1.2rem;border-radius:50px;cursor:pointer;font-weight:600;font-size:.9rem;transition:.2s;white-space:nowrap}
+.cart-btn:hover,.cart-btn.bump{background:var(--orange);color:#111215;box-shadow:0 0 18px rgba(255,123,0,.6)}
+.cart-btn.bump{transform:scale(1.12)}
+.cat-bar{background:#131417;border-bottom:1px solid var(--border);padding:.8rem 5%;display:flex;justify-content:center;align-items:center;gap:.6rem;flex-wrap:wrap;width:100%}
+.cat-btn{background:var(--card);color:var(--muted);border:1px solid var(--border);padding:.5rem 1.15rem;border-radius:50px;cursor:pointer;font-size:.85rem;font-weight:600;white-space:nowrap;transition:.2s}
+.cat-btn:hover{border-color:var(--orange);color:#fff}
+.cat-btn.active{background:var(--accent);color:#111215;border-color:var(--orange);box-shadow:0 0 12px rgba(255,123,0,.35)}
+.container{max-width:1300px;margin:2rem auto 5rem;padding:0 5%}
+.title{margin-bottom:1.5rem;font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.title::before{content:"";width:4px;height:18px;background:var(--orange);border-radius:4px;display:inline-block}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+.card{background:var(--card);border:1px solid rgba(255,123,0,.35);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--orange);box-shadow:0 8px 24px rgba(255,123,0,.22)}
+.card-img{width:100%;height:250px;background:#1a1c20;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;font-size:1rem;border-bottom:1.5px solid rgba(255,123,0,.4);object-fit:contain;padding:8px}
+.card-body{padding:1.2rem;flex-grow:1;display:flex;flex-direction:column;justify-content:space-between}
+.card-title{font-size:1.02rem;font-weight:700;margin-bottom:.4rem;color:#fff}
+.card-desc{font-size:.85rem;color:var(--muted);margin-bottom:1rem;line-height:1.4}
+.card-price{font-size:1.25rem;font-weight:700;color:var(--accent);margin-bottom:1rem}
+.add-btn{width:100%;background:var(--accent);color:#111215;border:1.5px solid var(--orange);padding:.72rem;border-radius:8px;cursor:pointer;font-weight:700;font-size:.88rem;transition:.2s}
+.add-btn:hover{background:var(--orange);color:#111215;box-shadow:0 0 14px rgba(255,123,0,.5)}
+.add-btn.added{background:var(--green);border-color:var(--green);color:#0b0c16}
+.custom-badge{position:fixed;bottom:22px;left:22px;background:#111215;border:1.5px solid var(--orange);color:#fff;padding:.75rem 1.15rem;border-radius:50px;box-shadow:0 8px 24px rgba(0,0,0,.65);font-size:.84rem;font-weight:600;z-index:150;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.25s;text-decoration:none}
+.custom-badge:hover{background:var(--orange);color:#111215;transform:translateY(-3px);box-shadow:0 0 18px rgba(255,123,0,.6)}
+.custom-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;display:inline-block}
+.custom-badge:hover .custom-dot{background:#111215}
+.toast{position:fixed;bottom:25px;right:25px;background:#111215;border:1.5px solid var(--orange);color:#fff;padding:.85rem 1.3rem;border-radius:10px;box-shadow:0 8px 25px rgba(0,0,0,.6);font-weight:600;font-size:.9rem;z-index:300;opacity:0;transform:translateY(25px);pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translateY(0)}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,11,13,.85);z-index:200;justify-content:flex-end}
+.modal-box{background:var(--card);border-left:1.5px solid var(--orange);width:100%;max-width:400px;height:100%;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.cart-items{flex-grow:1;overflow-y:auto;margin:1rem 0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--border)}
+.del-btn{color:var(--red);background:none;border:none;cursor:pointer;font-weight:600}
+.cargo-box{background:var(--bg);border:1px solid rgba(255,123,0,.4);border-radius:8px;padding:.75rem;margin-bottom:.8rem;font-size:.82rem;color:var(--muted)}
+.cargo-free{color:var(--green);font-weight:600;margin-top:3px}
+.wp-btn{width:100%;background:var(--green);color:#0b0c16;border:none;padding:1rem;border-radius:8px;font-size:.98rem;font-weight:700;cursor:pointer;margin-top:.8rem}
+</style>
+</head>
+<body>
+<header>
+    <div class="brand">
+        <div class="logo-circle" id="logoBox">
+            <img src="logo.jpeg" onerror="if(this.src.endsWith('jpeg'))this.src='logo.png';else if(this.src.endsWith('png'))this.src='logo.jpg';else document.getElementById('logoBox').innerHTML='<b style=color:#fff>3D</b>'">
+        </div>
+        <div class="logo-text">MY <span>3D</span> WORKSHOP</div>
+    </div>
+    <div class="search-box">
+        <input type="text" id="searchInput" oninput="updateView()" placeholder="Ürün ara...">
+    </div>
+    <button class="cart-btn" id="cartBtn" onclick="toggleCart()">Sepetim (<span id="count">0</span>)</button>
+</header>
+<nav class="cat-bar" id="catBar">
+    <button class="cat-btn active" onclick="setCat('Tümü', this)">Tümü</button>
+    <button class="cat-btn" onclick="setCat('Anime Figürleri', this)">Anime Figürleri</button>
+    <button class="cat-btn" onclick="setCat('Kahraman Figürleri', this)">Kahraman Figürleri</button>
+    <button class="cat-btn" onclick="setCat('Cosplay Aksesuarları', this)">Cosplay Aksesuarları</button>
+    <button class="cat-btn" onclick="setCat('Hediyelik Eşyalar', this)">Hediyelik Eşyalar</button>
+    <button class="cat-btn" onclick="setCat('Stres Oyuncakları', this)">Stres Oyuncakları</button>
+</nav>
+<div class="container">
+    <div class="title" id="pageTitle">TÜM KOLEKSİYON</div>
+    <div class="products" id="grid"></div>
+</div>
+<button class="custom-badge" onclick="sendCustomWP()">
+    <span class="custom-dot"></span> Özel İstekli 3D Baskılar Yapılır
+</button>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:1rem">
+            <h2>Sepetiniz</h2>
+            <button onclick="toggleCart()" style="background:none;border:none;color:var(--muted);font-size:1.8rem;cursor:pointer">&times;</button>
+        </div>
+        <div class="cart-items" id="items"></div>
+        <div style="border-top:1px solid var(--border);padding-top:1rem">
+            <div class="cargo-box">
+                <div>🚚 Türkiye'nin her yerine kargo bulunur.</div>
+                <div class="cargo-free" id="cargoText">🎁 500 TL altı siparişlerde KARGO BEDAVA!</div>
+            </div>
+            <h3 style="display:flex;justify-content:space-between">Toplam: <span style="color:var(--accent)"><span id="total">0</span> ₺</span></h3>
+            <button class="wp-btn" onclick="sendWP()">WhatsApp ile Sipariş Ver</button>
+        </div>
+    </div>
+</div>
+<script>
+const WP_NO = "905510884066";
+const products = [
+    {id:1, cat:"Anime Figürleri", name:"Naruto Özel Standlı Figür", desc:"El boyaması detaylı, kaya kaideli özel koleksiyon baskı", price:540, img:"3d naruto figür.webp"},
+    {id:2, cat:"Anime Figürleri", name:"Zenitsu Agatsuma Aksiyon Figürü", desc:"Yıldırım efektli özel tabanlı, canlı renkli 3D figür", price:580, img:"3d zenitsu figür.webp"},
+    {id:3, cat:"Anime Figürleri", name:"Gojo Satoru Koleksiyon Figürü", desc:"Yüksek çözünürlüklü, detaylı siyah kaideli figür", price:520, img:"3d gojo.webp"},
+    {id:4, cat:"Anime Figürleri", name:"Guts Berserk Zırhlı Figür", desc:"Koyu metalik tonlu, detaylı zırh ve dev kılıçlı baskı", price:640, img:"guts.webp"},
+    {id:5, cat:"Anime Figürleri", name:"Luffy Gear 5 Özel Figür", desc:"Bulut efektli dinamik poz, koleksiyonluk özel baskı", price:590, img:"luffy.webp"},
+    {id:6, cat:"Anime Figürleri", name:"Akaza Demon Slayer Figürü", desc:"Dövüş pozu detaylı, yüksek kaliteli el boyaması baskı", price:560, img:"3d akaza.webp"},
+    {id:7, cat:"Kahraman Figürleri", name:"Wonder Woman Özel Standlı Figür", desc:"El boyaması detaylı, kılıç ve kalkanlı özel baskı", price:580, img:"3d wonder women figür.webp"},
+    {id:8, cat:"Kahraman Figürleri", name:"Thor Stormbreaker Koleksiyon Figürü", desc:"Detaylı zırh ve kaya kaideli el boyaması figür", price:620, img:"thor.webp"},
+    {id:9, cat:"Kahraman Figürleri", name:"Hulk Kaslı Koleksiyon Figürü", desc:"Yüksek çözünürlüklü, canlı renkli özel 3D baskı", price:540, img:"3d hulk figür .webp"},
+    {id:10, cat:"Kahraman Figürleri", name:"Venom Özel Yazılı Stand Figürü", desc:"Keskin diş ve simbiyot dokulu masaüstü figür", price:590, img:"3d venom figür.webp"},
+    {id:11, cat:"Kahraman Figürleri", name:"Spider-Man Aksiyon Pozu Figürü", desc:"Çok renkli AMS baskı, kaya kaideli özel model", price:520, img:"3d spiderman figür .webp"},
+    {id:12, cat:"Kahraman Figürleri", name:"Batman Özel Koleksiyon Figürü", desc:"Mat siyah özel filament, detaylı zırh ve pelerin baskı", price:550, img:"batman.webp"},
+    {id:13, cat:"Cosplay Aksesuarları", name:"Yağmacı Kelebek Bıçağı ", desc:"Hareketli mekanizmalı, keskin olmayan güvenli cosplay replika", price:320, img:"yağmacı kelebek.webp"},
+    {id:14, cat:"Cosplay Aksesuarları", name:"Asil Karambit ", desc:"Altın-beyaz detaylı, ergonomik yüzüklü güvenli 3D replika", price:290, img:"asil karambit.webp"},
+    {id:15, cat:"Cosplay Aksesuarları", name:"Champions Özel Kelebek Bıçağı", desc:"Siyah-altın çok renkli baskı, akıcı katlanır cosplay modeli", price:340, img:"champions kelebek.webp"},
+    {id:16, cat:"Cosplay Aksesuarları", name:"Yağmacı Karambit ", desc:"Koyu mor-siyah detaylı, koleksiyonluk güvenli cosplay replika", price:310, img:"yağmacı karambit.webp"},
+    {id:17, cat:"Cosplay Aksesuarları", name:"Kuronami Çift Zincirli Bıçak Seti", desc:"Özel desenli, keskin olmayan güvenli cosplay aksesuar seti", price:380, img:"kuronami bıçakları.webp"},
+    {id:18, cat:"Hediyelik Eşyalar", name:"Araba Logoları Anahtarlık Seti", desc:"Özel tasarım marka logolu dayanıklı 3D anahtarlık", price:70 , img:"araba logoları anahtarlıkları.webp"},
+    {id:19, cat:"Hediyelik Eşyalar", name:"Attack on Titan Anahtarlık", desc:"Keşif Birliği özel kabartma detaylı anahtarlık", price:70 , img:"Attack on titan anahtarlık.webp"},
+    {id:20, cat:"Hediyelik Eşyalar", name:"Batman Özel Anahtarlık", desc:"Mat siyah ve sarı detaylı koleksiyon anahtarlık", price:70 , img:"batman anahtarlık.webp"},
+    {id:21, cat:"Hediyelik Eşyalar", name:"Berserk Damga Anahtarlık", desc:"Koyu dokulu ikonik Berserk sembollü anahtarlık", price:70 , img:"berserk anahtarlık.webp"},
+    {id:22, cat:"Hediyelik Eşyalar", name:"Beşiktaş Taraftar Anahtarlık", desc:"Siyah-beyaz çok renkli özel baskı taraftar anahtarlık", price:70 , img:"beşiktaş anahtarlık.webp"},
+    {id:23, cat:"Hediyelik Eşyalar", name:"Demon Slayer Anahtarlık", desc:"Özel kılıç ve sembol detaylı anime anahtarlık", price:70, img:"demon slayer anahtarlık.webp"},
+    {id:24, cat:"Hediyelik Eşyalar", name:"Galatasaray Taraftar Anahtarlık", desc:"Sarı-kırmızı çok renkli özel baskı taraftar anahtarlık", price:70, img:"galatasaray anahtarlık.webp"},
+    {id:25, cat:"Hediyelik Eşyalar", name:"Iron Man Chibi Figür Anahtarlık", desc:"Kırmızı-sarı çok katmanlı özel tasarım 3D anahtarlık", price:70, img:"ıronmen anahtarlık.webp"},
+    {id:26, cat:"Hediyelik Eşyalar", name:"Özel Tasarım Kart Kılıfı", desc:"Ulaşım ve kimlik kartları için koruyucu 3D kılıf", price:100, img:"kart kılıfı.webp"},
+    {id:27, cat:"Hediyelik Eşyalar", name:"Desenli Koleksiyon Kart Kılıfı", desc:"Dayanıklı gövdeli, şık kabartmalı kart koruyucu", price:100, img:"kart kılıfı2.webp"},
+    {id:28, cat:"Hediyelik Eşyalar", name:"One Piece Özel Kart Kılıfı", desc:"Hasır Şapka korsanları temalı özel 3D kart kılıfı", price:100, img:"one piece kart kılıfı.webp"},
+    {id:29, cat:"Hediyelik Eşyalar", name:"Spider-Man Maske Anahtarlık", desc:"Çok renkli detaylı örümcek adam anahtarlık", price:70, img:"spiderman anahtarlık.webp"},
+    {id:30, cat:"Hediyelik Eşyalar", name:"Spider-Man Özel Kart Kılıfı", desc:"Ağ dokulu kabartma tasarım koruyucu kart kılıfı", price:100, img:"spiderman kart kılıfı.webp"},
+    {id:31, cat:"Hediyelik Eşyalar", name:"Spider-Man Logo Anahtarlık", desc:"İkonik örümcek sembollü dayanıklı 3D anahtarlık", price:70, img:"spiderman logo anahtarlık.webp"},
+    {id:32, cat:"Stres Oyuncakları", name:"Özel Baskı Mekanik Clicker", desc:"Özel desenli, tatmin edici tuş hissiyatlı stres aracı", price:145, img:"özel baskı clicker.webp"},
+    {id:33, cat:"Stres Oyuncakları", name:"Mekanik Klavye Tuş Clicker", desc:"Switch mekanizmalı, taşınabilir anahtarlık stres oyuncağı", price:135, img:"klavye clicker.webp"},
+    {id:34, cat:"Stres Oyuncakları", name:"Klasik Mekanik Fidget Clicker", desc:"Yüksek dayanımlı switch mekanizmalı cep stres oyuncağı", price:130, img:"clicker.webp"},
+    {id:35, cat:"Stres Oyuncakları", name:"Sonsuzluk Küpü (Infinity Cube)", desc:"Tek elle katlanabilen pürüzsüz eklemli 3D stres küpü", price:170, img:"küp fidget.webp"},
+    {id:36, cat:"Stres Oyuncakları", name:"10 Yıldızlı Spiral Fidget", desc:"İç içe geçen hipnotik hareketli geometrik stres oyuncağı", price:180, img:"10yıldızlı figet.webp"},
+    {id:37, cat:"Stres Oyuncakları", name:"Eklemeli Axolotl Fidget Figürü", desc:"Tam hareketli eklemli, esnek gövdeli masaüstü stres oyuncağı", price:220, img:"axolotl fidget.webp"}
+];
+const shuffledAll = [...products].sort(() => Math.random() - 0.5);
+let cart = [];
+let currentCat = "Tümü";
+const grid = document.getElementById("grid");
+const norm = s => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i');
+
+function imgTry(el) {
+    if (el.src.endsWith('.webp')) el.src = el.src.replace('.webp', '.png');
+    else if (el.src.endsWith('.png')) el.src = el.src.replace('.png', '.jpg');
+    else if (el.src.endsWith('.jpg')) el.src = el.src.replace('.jpg', '.jpeg');
+    else el.outerHTML = `<div class="card-img">3D MODEL</div>`;
+}
+
+function drawGrid(list) {
+    grid.innerHTML = "";
+    list.forEach(p => {
+        const media = p.img ? `<img src="${p.img}" onerror="imgTry(this)" class="card-img">` : `<div class="card-img">3D MODEL #${p.id}</div>`;
+        grid.innerHTML += `<div class="card">${media}<div class="card-body"><div><div class="card-title">${p.name}</div><div class="card-desc">${p.desc}</div><div class="card-price">${p.price} ₺</div></div><button class="add-btn" id="btn-${p.id}" onclick="add(${p.id})">SEPETE EKLE</button></div></div>`;
+    });
+}
+
+function setCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("pageTitle").innerText = cat === "Tümü" ? "TÜM KOLEKSİYON" : cat.toUpperCase();
+    updateView();
+}
+
+function updateView() {
+    const q = norm(document.getElementById("searchInput").value.trim());
+    let list = currentCat === "Tümü" ? shuffledAll : products.filter(p => p.cat === currentCat);
+    if (q) list = list.filter(p => norm(p.name).startsWith(q));
+    drawGrid(list);
+}
+updateView();
+
+let toastTimer;
+function add(id) {
+    const prod = products.find(p => p.id === id);
+    cart.push(prod);
+    render();
+    const btn = document.getElementById("btn-" + id);
+    if (btn) {
+        btn.classList.add("added");
+        btn.innerText = "✓ SEPETE EKLENDİ!";
+        setTimeout(() => { btn.classList.remove("added"); btn.innerText = "SEPETE EKLE"; }, 900);
+    }
+    const cartBtn = document.getElementById("cartBtn");
+    cartBtn.classList.add("bump");
+    setTimeout(() => cartBtn.classList.remove("bump"), 350);
+    const toast = document.getElementById("toast");
+    toast.innerHTML = `⚡ <span style="color:var(--orange)">${prod.name}</span> sepete eklendi!`;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function del(i) { cart.splice(i, 1); render(); }
+
+function render() {
+    document.getElementById("count").innerText = cart.length;
+    const items = document.getElementById("items");
+    items.innerHTML = "";
+    let sum = 0;
+    cart.forEach((item, i) => {
+        sum += item.price;
+        items.innerHTML += `<div class="cart-item"><span>${item.name}<br><b style="color:var(--orange)">${item.price} ₺</b></span><button class="del-btn" onclick="del(${i})">Sil</button></div>`;
+    });
+    document.getElementById("total").innerText = sum;
+    document.getElementById("cargoText").innerText = (sum > 0 && sum < 500) ? "✓ Sepetiniz 500 TL altı: KARGO BEDAVA!" : "🎁 500 TL altı siparişlerde KARGO BEDAVA!";
+}
+
+function toggleCart() {
+    const m = document.getElementById("modal");
+    m.style.display = m.style.display === "flex" ? "none" : "flex";
+}
+
+function openWhatsApp(text) {
+    const proto = String.fromCharCode(119,104,97,116,115,97,112,112,58,47,47,115,101,110,100,63,112,104,111,110,101,61);
+    window.location.href = proto + WP_NO + "&text=" + encodeURIComponent(text);
+}
+
+function sendCustomWP() {
+    openWhatsApp("Merhaba MY 3D WORKSHOP, özel tasarım 3D baskı yaptırmak istiyorum.");
+}
+
+function sendWP() {
+    if (!cart.length) return alert("Sepetiniz boş!");
+    let msg = "Merhaba MY 3D WORKSHOP, siparişim:\n\n";
+    let sum = 0;
+    cart.forEach(item => { msg += `- ${item.name} (${item.price} ₺)\n`; sum += item.price; });
+    msg += `\n*Toplam: ${sum} ₺*` + (sum < 500 ? " (Kargo Bedava)" : "");
+    openWhatsApp(msg);
+}
+</script>
+</body>
+</html>
