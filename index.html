@@ -95,7 +95,7 @@ header{background:var(--head);padding:1rem 5%;display:flex;justify-content:space
         <div style="border-top:1px solid var(--border);padding-top:1rem">
             <div class="cargo-box">
                 <div>🚚 Türkiye'nin her yerine kargo bulunur.</div>
-                <div class="cargo-free" id="cargoText">🎁 500 TL üstü siparişlerde KARGO BEDAVA!</div>
+                <div class="cargo-free" id="cargoText">🎁 500 TL ve üzeri siparişlerde KARGO BEDAVA!</div>
             </div>
             <h3 style="display:flex;justify-content:space-between">Toplam: <span style="color:var(--accent)"><span id="total">0</span> ₺</span></h3>
             <button class="wp-btn" onclick="sendWP()">WhatsApp ile Sipariş Ver</button>
@@ -103,7 +103,7 @@ header{background:var(--head);padding:1rem 5%;display:flex;justify-content:space
     </div>
 </div>
 <script>
-const WP_NO = "5518578192";
+const WP_NO = "905510884066";
 const products = [
     {id:1, cat:"Anime Figürleri", name:"Naruto Özel Standlı Figür", desc:"El boyaması detaylı, kaya kaideli özel koleksiyon baskı", price:540, img:"3d naruto figür.webp"},
     {id:2, cat:"Anime Figürleri", name:"Zenitsu Agatsuma Aksiyon Figürü", desc:"Yıldırım efektli özel tabanlı, canlı renkli 3D figür", price:580, img:"3d zenitsu figür.webp"},
@@ -117,30 +117,30 @@ const products = [
     {id:10, cat:"Kahraman Figürleri", name:"Venom Özel Yazılı Stand Figürü", desc:"Keskin diş ve simbiyot dokulu masaüstü figür", price:590, img:"3d venom figür.webp"},
     {id:11, cat:"Kahraman Figürleri", name:"Spider-Man Aksiyon Pozu Figürü", desc:"Çok renkli AMS baskı, kaya kaideli özel model", price:520, img:"3d spiderman figür .webp"},
     {id:12, cat:"Kahraman Figürleri", name:"Batman Özel Koleksiyon Figürü", desc:"Mat siyah özel filament, detaylı zırh ve pelerin baskı", price:550, img:"batman.webp"},
-    {id:13, cat:"Cosplay Aksesuarları", name:"Yağmacı Kelebek Bıçağı ", desc:"Hareketli mekanizmalı, keskin olmayan güvenli cosplay replika", price:320, img:"yağmacı kelebek.webp"},
-    {id:14, cat:"Cosplay Aksesuarları", name:"Asil Karambit ", desc:"Altın-beyaz detaylı, ergonomik yüzüklü güvenli 3D replika", price:290, img:"asil karambit.webp"},
+    {id:13, cat:"Cosplay Aksesuarları", name:"Yağmacı Kelebek Bıçağı (Reaver)", desc:"Hareketli mekanizmalı, keskin olmayan güvenli cosplay replika", price:320, img:"yağmacı kelebek.webp"},
+    {id:14, cat:"Cosplay Aksesuarları", name:"Asil Karambit (Prime)", desc:"Altın-beyaz detaylı, ergonomik yüzüklü güvenli 3D replika", price:290, img:"asil karambit.webp"},
     {id:15, cat:"Cosplay Aksesuarları", name:"Champions Özel Kelebek Bıçağı", desc:"Siyah-altın çok renkli baskı, akıcı katlanır cosplay modeli", price:340, img:"champions kelebek.webp"},
-    {id:16, cat:"Cosplay Aksesuarları", name:"Yağmacı Karambit ", desc:"Koyu mor-siyah detaylı, koleksiyonluk güvenli cosplay replika", price:310, img:"yağmacı karambit.webp"},
+    {id:16, cat:"Cosplay Aksesuarları", name:"Yağmacı Karambit (Reaver)", desc:"Koyu mor-siyah detaylı, koleksiyonluk güvenli cosplay replika", price:310, img:"yağmacı karambit.webp"},
     {id:17, cat:"Cosplay Aksesuarları", name:"Kuronami Çift Zincirli Bıçak Seti", desc:"Özel desenli, keskin olmayan güvenli cosplay aksesuar seti", price:380, img:"kuronami bıçakları.webp"},
-    {id:18, cat:"Hediyelik Eşyalar", name:"Araba Logoları Anahtarlık Seti", desc:"Özel tasarım marka logolu dayanıklı 3D anahtarlık", price:70 , img:"araba logoları anahtarlıkları.webp"},
-    {id:19, cat:"Hediyelik Eşyalar", name:"Attack on Titan Anahtarlık", desc:"Keşif Birliği özel kabartma detaylı anahtarlık", price:70 , img:"Attack on titan anahtarlık.webp"},
-    {id:20, cat:"Hediyelik Eşyalar", name:"Batman Özel Anahtarlık", desc:"Mat siyah ve sarı detaylı koleksiyon anahtarlık", price:70 , img:"batman anahtarlık.webp"},
-    {id:21, cat:"Hediyelik Eşyalar", name:"Berserk Damga Anahtarlık", desc:"Koyu dokulu ikonik Berserk sembollü anahtarlık", price:70 , img:"berserk anahtarlık.webp"},
-    {id:22, cat:"Hediyelik Eşyalar", name:"Beşiktaş Taraftar Anahtarlık", desc:"Siyah-beyaz çok renkli özel baskı taraftar anahtarlık", price:70 , img:"beşiktaş anahtarlık.webp"},
-    {id:23, cat:"Hediyelik Eşyalar", name:"Demon Slayer Anahtarlık", desc:"Özel kılıç ve sembol detaylı anime anahtarlık", price:70, img:"demon slayer anahtarlık.webp"},
-    {id:24, cat:"Hediyelik Eşyalar", name:"Galatasaray Taraftar Anahtarlık", desc:"Sarı-kırmızı çok renkli özel baskı taraftar anahtarlık", price:70, img:"galatasaray anahtarlık.webp"},
-    {id:25, cat:"Hediyelik Eşyalar", name:"Iron Man Chibi Figür Anahtarlık", desc:"Kırmızı-sarı çok katmanlı özel tasarım 3D anahtarlık", price:70, img:"ıronmen anahtarlık.webp"},
-    {id:26, cat:"Hediyelik Eşyalar", name:"Özel Tasarım Kart Kılıfı", desc:"Ulaşım ve kimlik kartları için koruyucu 3D kılıf", price:100, img:"kart kılıfı.webp"},
-    {id:27, cat:"Hediyelik Eşyalar", name:"Desenli Koleksiyon Kart Kılıfı", desc:"Dayanıklı gövdeli, şık kabartmalı kart koruyucu", price:100, img:"kart kılıfı2.webp"},
-    {id:28, cat:"Hediyelik Eşyalar", name:"One Piece Özel Kart Kılıfı", desc:"Hasır Şapka korsanları temalı özel 3D kart kılıfı", price:100, img:"one piece kart kılıfı.webp"},
-    {id:29, cat:"Hediyelik Eşyalar", name:"Spider-Man Maske Anahtarlık", desc:"Çok renkli detaylı örümcek adam anahtarlık", price:70, img:"spiderman anahtarlık.webp"},
-    {id:30, cat:"Hediyelik Eşyalar", name:"Spider-Man Özel Kart Kılıfı", desc:"Ağ dokulu kabartma tasarım koruyucu kart kılıfı", price:100, img:"spiderman kart kılıfı.webp"},
-    {id:31, cat:"Hediyelik Eşyalar", name:"Spider-Man Logo Anahtarlık", desc:"İkonik örümcek sembollü dayanıklı 3D anahtarlık", price:70, img:"spiderman logo anahtarlık.webp"},
+    {id:18, cat:"Hediyelik Eşyalar", name:"Araba Logoları Anahtarlık Seti", desc:"Özel tasarım marka logolu dayanıklı 3D anahtarlık", price:120, img:"araba logoları anahtarlıkları.webp"},
+    {id:19, cat:"Hediyelik Eşyalar", name:"Attack on Titan Anahtarlık", desc:"Keşif Birliği özel kabartma detaylı anahtarlık", price:130, img:"Attack on titan anahtarlık.webp"},
+    {id:20, cat:"Hediyelik Eşyalar", name:"Batman Özel Anahtarlık", desc:"Mat siyah ve sarı detaylı koleksiyon anahtarlık", price:120, img:"batman anahtarlık.webp"},
+    {id:21, cat:"Hediyelik Eşyalar", name:"Berserk Damga Anahtarlık", desc:"Koyu dokulu ikonik Berserk sembollü anahtarlık", price:130, img:"berserk anahtarlık.webp"},
+    {id:22, cat:"Hediyelik Eşyalar", name:"Beşiktaş Taraftar Anahtarlık", desc:"Siyah-beyaz çok renkli özel baskı taraftar anahtarlık", price:125, img:"beşiktaş anahtarlık.webp"},
+    {id:23, cat:"Hediyelik Eşyalar", name:"Demon Slayer Anahtarlık", desc:"Özel kılıç ve sembol detaylı anime anahtarlık", price:130, img:"demon slayer anahtarlık.webp"},
+    {id:24, cat:"Hediyelik Eşyalar", name:"Galatasaray Taraftar Anahtarlık", desc:"Sarı-kırmızı çok renkli özel baskı taraftar anahtarlık", price:125, img:"galatasaray anahtarlık.webp"},
+    {id:25, cat:"Hediyelik Eşyalar", name:"Iron Man Chibi Figür Anahtarlık", desc:"Kırmızı-sarı çok katmanlı özel tasarım 3D anahtarlık", price:135, img:"ıronmen anahtarlık.webp"},
+    {id:26, cat:"Hediyelik Eşyalar", name:"Özel Tasarım Kart Kılıfı", desc:"Ulaşım ve kimlik kartları için koruyucu 3D kılıf", price:150, img:"kart kılıfı.webp"},
+    {id:27, cat:"Hediyelik Eşyalar", name:"Desenli Koleksiyon Kart Kılıfı", desc:"Dayanıklı gövdeli, şık kabartmalı kart koruyucu", price:150, img:"kart kılıfı2.webp"},
+    {id:28, cat:"Hediyelik Eşyalar", name:"One Piece Özel Kart Kılıfı", desc:"Hasır Şapka korsanları temalı özel 3D kart kılıfı", price:160, img:"one piece kart kılıfı.webp"},
+    {id:29, cat:"Hediyelik Eşyalar", name:"Spider-Man Maske Anahtarlık", desc:"Çok renkli detaylı örümcek adam anahtarlık", price:130, img:"spiderman anahtarlık.webp"},
+    {id:30, cat:"Hediyelik Eşyalar", name:"Spider-Man Özel Kart Kılıfı", desc:"Ağ dokulu kabartma tasarım koruyucu kart kılıfı", price:160, img:"spiderman kart kılıfı.webp"},
+    {id:31, cat:"Hediyelik Eşyalar", name:"Spider-Man Logo Anahtarlık", desc:"İkonik örümcek sembollü dayanıklı 3D anahtarlık", price:120, img:"spiderman logo anahtarlık.webp"},
     {id:32, cat:"Stres Oyuncakları", name:"Özel Baskı Mekanik Clicker", desc:"Özel desenli, tatmin edici tuş hissiyatlı stres aracı", price:145, img:"özel baskı clicker.webp"},
     {id:33, cat:"Stres Oyuncakları", name:"Mekanik Klavye Tuş Clicker", desc:"Switch mekanizmalı, taşınabilir anahtarlık stres oyuncağı", price:135, img:"klavye clicker.webp"},
     {id:34, cat:"Stres Oyuncakları", name:"Klasik Mekanik Fidget Clicker", desc:"Yüksek dayanımlı switch mekanizmalı cep stres oyuncağı", price:130, img:"clicker.webp"},
     {id:35, cat:"Stres Oyuncakları", name:"Sonsuzluk Küpü (Infinity Cube)", desc:"Tek elle katlanabilen pürüzsüz eklemli 3D stres küpü", price:170, img:"küp fidget.webp"},
-    {id:36, cat:"Stres Oyuncakları", name:"10 Yıldızlı Spiral Fidget", desc:"İç içe geçen hipnotik hareketli geometrik stres oyuncağı", price:180, img:"10yıldızlı figet.webp"},
+    {id:36, cat:"Stres Oyuncakları", name:"10 Yıldızlı Spiral Fidget", desc:"İç içe geçen hipnotik hareketli geometrik stres oyuncağı", price:190, img:"10yıldızlı figet.webp"},
     {id:37, cat:"Stres Oyuncakları", name:"Eklemeli Axolotl Fidget Figürü", desc:"Tam hareketli eklemli, esnek gövdeli masaüstü stres oyuncağı", price:220, img:"axolotl fidget.webp"}
 ];
 const shuffledAll = [...products].sort(() => Math.random() - 0.5);
@@ -213,7 +213,7 @@ function render() {
         items.innerHTML += `<div class="cart-item"><span>${item.name}<br><b style="color:var(--orange)">${item.price} ₺</b></span><button class="del-btn" onclick="del(${i})">Sil</button></div>`;
     });
     document.getElementById("total").innerText = sum;
-    document.getElementById("cargoText").innerText = (sum > 0 && sum < 500) ? "✓ Sepetiniz 500 TL altı: KARGO BEDAVA!" : "🎁 500 TL altı siparişlerde KARGO BEDAVA!";
+    document.getElementById("cargoText").innerText = (sum >= 500) ? "✓ Sepetiniz 500 TL ve üzeri: KARGO BEDAVA!" : "🎁 500 TL ve üzeri siparişlerde KARGO BEDAVA!";
 }
 
 function toggleCart() {
@@ -235,7 +235,7 @@ function sendWP() {
     let msg = "Merhaba MY 3D WORKSHOP, siparişim:\n\n";
     let sum = 0;
     cart.forEach(item => { msg += `- ${item.name} (${item.price} ₺)\n`; sum += item.price; });
-    msg += `\n*Toplam: ${sum} ₺*` + (sum < 500 ? " (Kargo Bedava)" : "");
+    msg += `\n*Toplam: ${sum} ₺*` + (sum >= 500 ? " (Kargo Bedava)" : " (+ Kargo Ücreti)");
     openWhatsApp(msg);
 }
 </script>
